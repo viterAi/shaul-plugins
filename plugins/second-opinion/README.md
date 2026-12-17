@@ -43,7 +43,7 @@ Note: Codex on a ChatGPT account refuses the default model in `~/.codex/config.t
 ## Install
 
 ```
-/plugin install second-opinion --marketplace ohrbot613/shaul-plugins
+/plugin install second-opinion --marketplace viterAi/shaul-plugins
 ```
 
 On Shaul's Mac it is already installed from the local shelf (`second-opinion@shaul-plugins`).
