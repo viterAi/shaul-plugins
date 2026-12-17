@@ -78,7 +78,7 @@ function runProvider(cfg, id, prompt, { model, cwd, write = false } = {}) {
   const started = Date.now();
   let p;
   try { p = provider(cfg, id); } catch (e) { return Promise.resolve({ id, ok: false, error: e.message, seconds: 0 }); }
-  if (p.enabled === false) return Promise.resolve({ id, ok: false, error: "switched off in settings", seconds: 0 });
+  if (p.enabled === false) return Promise.resolve({ id, label: p.label || id, model: p.model || "(tool default)", ok: false, error: "switched off in settings", seconds: 0 });
 
   const args = [...(write ? p.write_args || [] : p.read_args || [])];
   const m = model ?? p.model;

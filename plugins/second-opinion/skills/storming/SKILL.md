@@ -9,7 +9,7 @@ Shaul's name for it (17 Dec 2026): the models "interact on the session", bounce 
 
 ## The runner
 
-`RUNNER = <this skill's base directory>/../../scripts/ask.mjs` (run with `node`). It calls each tool's own app (Codex CLI, Gemini CLI) on Shaul's subscriptions, never API keys. The panel, the models and the round limit are settings (`node RUNNER config`, overrides in `~/.config/second-opinion/config.json`; `storming.max_rounds`, default 4). Run RUNNER outside the Bash sandbox (`dangerouslyDisableSandbox: true`) with a long timeout (up to 600000 ms).
+`RUNNER = <this skill's base directory>/../../scripts/ask.mjs` (run with `node`). It calls each tool's own app (Codex CLI, Antigravity CLI for Gemini) on Shaul's subscriptions, never API keys. The panel, the models and the round limit are settings (`node RUNNER config`, overrides in `~/.config/second-opinion/config.json`; `storming.max_rounds`, default 4). Run RUNNER outside the Bash sandbox (`dangerouslyDisableSandbox: true`) with a long timeout (up to 600000 ms).
 
 ## Idea IDs
 

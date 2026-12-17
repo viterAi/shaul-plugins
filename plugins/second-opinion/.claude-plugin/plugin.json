@@ -1,6 +1,6 @@
 {
   "name": "second-opinion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pass work from any Claude session to ChatGPT's Codex and Google's Gemini and bring the answers back side by side: second opinion, multi-round storming, blind audit, and hand-off of coding jobs. Runs on your existing subscriptions through each tool's own app; no API keys. Read-only by default.",
   "keywords": ["codex", "chatgpt", "gemini", "second opinion", "brainstorm", "storming", "audit", "review", "hand-off", "multi-model"],
   "license": "MIT"

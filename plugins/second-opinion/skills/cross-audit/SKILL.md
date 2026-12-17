@@ -9,7 +9,7 @@ Blind review by other models, merged and checked by Claude. Read-only: nothing i
 
 ## The runner
 
-`RUNNER = <this skill's base directory>/../../scripts/ask.mjs` (run with `node`). It calls each tool's own app (Codex CLI, Gemini CLI) on Shaul's subscriptions, never API keys. The panel and models are settings (`node RUNNER config`, overrides in `~/.config/second-opinion/config.json`). The reviewers run read-only: Codex in its read-only sandbox, Gemini in plan (read-only) mode. Run RUNNER outside the Bash sandbox (`dangerouslyDisableSandbox: true`) with a long timeout (up to 600000 ms).
+`RUNNER = <this skill's base directory>/../../scripts/ask.mjs` (run with `node`). It calls each tool's own app (Codex CLI, Antigravity CLI for Gemini) on Shaul's subscriptions, never API keys. The panel and models are settings (`node RUNNER config`, overrides in `~/.config/second-opinion/config.json`). The reviewers run read-only: Codex in its read-only sandbox, Gemini (Antigravity) in plan (read-only) mode. Run RUNNER outside the Bash sandbox (`dangerouslyDisableSandbox: true`) with a long timeout (up to 600000 ms).
 
 ## Steps
 

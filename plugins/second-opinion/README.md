@@ -2,7 +2,7 @@
 
 Lets any Claude Code session pass work to ChatGPT's Codex and Google's Gemini and bring the answers back side by side. Asked for by Shaul on WhatsApp, 17 Dec 2026.
 
-Runs through each tool's own app on the Mac (Codex CLI, Gemini CLI), so it uses the existing ChatGPT and Google subscriptions. No API keys.
+Runs through each tool's own app on the Mac (Codex CLI, and Google's Antigravity CLI `agy` for Gemini), so it uses the existing ChatGPT and Google subscriptions. No API keys.
 
 ## What it does
 
@@ -29,7 +29,7 @@ Every result ends with a plain-English summary: what each model said, where they
 Defaults: `config/defaults.json`. Personal overrides: `~/.config/second-opinion/config.json` with only the keys you change. Examples:
 
 ```json
-{ "providers": { "codex": { "model": "gpt-5.6-sol" }, "gemini": { "model": "gemini-3-pro" } } }
+{ "providers": { "codex": { "model": "gpt-5.6-sol" }, "gemini": { "model": "gemini-4-carbon-high" } } }
 ```
 
 ```json
@@ -51,7 +51,7 @@ On Shaul's Mac it is already installed from the local shelf (`second-opinion@sha
 ## First-time setup
 
 - Codex: `codex login` (already done on Shaul's Mac).
-- Gemini: run `gemini` once in Terminal and choose "Sign in with Google".
+- Gemini: `agy login` (Antigravity; already signed in on Shaul's Mac). Google stopped the old Gemini CLI for personal accounts in Dec 2026, so it is kept only as a switched-off `gemini-cli` provider for work accounts with a Google Cloud project.
 - Then `/second-opinion:second-opinion-setup` to confirm both say READY.
 
 ## Runner

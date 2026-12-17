@@ -9,7 +9,7 @@ One question, three independent answers, one comparison. Read-only: nothing is c
 
 ## The runner
 
-All calls go through one script: `RUNNER = <this skill's base directory>/../../scripts/ask.mjs` (run with `node`). It calls each tool's own app on the Mac (Codex CLI, Gemini CLI), so it runs on Shaul's subscriptions, never API keys. Which tools sit on the panel, and which model each uses, are settings (`node RUNNER config`; personal overrides in `~/.config/second-opinion/config.json`). Never write a model name into a prompt or a command yourself: use the settings.
+All calls go through one script: `RUNNER = <this skill's base directory>/../../scripts/ask.mjs` (run with `node`). It calls each tool's own app on the Mac (Codex CLI, Antigravity CLI for Gemini), so it runs on Shaul's subscriptions, never API keys. Which tools sit on the panel, and which model each uses, are settings (`node RUNNER config`; personal overrides in `~/.config/second-opinion/config.json`). Never write a model name into a prompt or a command yourself: use the settings.
 
 These tools keep their sign-in in the home folder and talk to their own servers, so run RUNNER commands outside the Bash sandbox (`dangerouslyDisableSandbox: true`); the permission prompt is the check. Give each panel call a long timeout (up to 600000 ms); answers usually take 15 to 120 seconds.
 
@@ -19,7 +19,7 @@ These tools keep their sign-in in the home folder and talk to their own servers,
 2. **Make a run folder:** `node RUNNER new-run opinion <short-slug>` prints its path, `RUN`. Write the question as sent to `RUN/question.md`.
 3. **Write Claude's answer first, before anyone else's exists,** to `RUN/claude.md`. This keeps the three answers independent.
 4. **Ask the panel:** `node RUNNER panel --prompt-file RUN/question.md --out-dir RUN` (add `--cwd <project folder>` if the question is about files there). Each answer lands in `RUN/<tool>.md`; `RUN/status.json` says who answered.
-5. **If a tool failed,** carry on with those that answered and say so in one line with the fix from its error (for example Gemini's one-time Google sign-in). Never invent or guess a missing answer.
+5. **If a tool failed,** carry on with those that answered and say so in one line with the fix from its error (for example `agy login` for Gemini). Never invent or guess a missing answer.
 6. **Compare.** Read all answers and write `RUN/summary.md` in the format below, then show it.
 
 ## What to show
