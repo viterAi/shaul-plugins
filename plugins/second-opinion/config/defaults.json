@@ -1,0 +1,40 @@
+{
+  "_note": "Defaults for the second-opinion plugin. Do not edit here: put overrides in ~/.config/second-opinion/config.json (same shape, only the keys you change). Every model and tool is a setting; nothing is hard-coded in the skills.",
+  "panel": ["codex", "gemini"],
+  "handoff_provider": "codex",
+  "runs_dir": ".second-opinion",
+  "storming": { "max_rounds": 4 },
+  "handoff": { "base": "origin/HEAD", "commit_result": true },
+  "providers": {
+    "codex": {
+      "label": "Codex (ChatGPT)",
+      "enabled": true,
+      "command": "codex",
+      "model": "gpt-5.6-sol",
+      "model_flag": "-m",
+      "read_args": ["exec", "--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral", "--color", "never"],
+      "write_args": ["exec", "--skip-git-repo-check", "--sandbox", "workspace-write", "--color", "never"],
+      "cwd_flag": "-C",
+      "output_file_flag": "-o",
+      "prompt_via": "stdin_dash",
+      "timeout_sec": 900,
+      "signin_hint": "Run `codex login` in Terminal and sign in with the ChatGPT account."
+    },
+    "gemini": {
+      "label": "Gemini (Google)",
+      "enabled": true,
+      "command": "gemini",
+      "model": "",
+      "model_flag": "-m",
+      "read_args": ["--approval-mode", "plan", "--skip-trust", "--output-format", "text"],
+      "write_args": ["--approval-mode", "auto_edit", "--skip-trust", "--output-format", "text"],
+      "cwd_flag": "",
+      "output_file_flag": "",
+      "prompt_via": "stdin_plus_flag",
+      "prompt_flag": "-p",
+      "prompt_flag_text": "Follow the instructions given above exactly.",
+      "timeout_sec": 900,
+      "signin_hint": "Run `gemini` once in Terminal and choose \"Sign in with Google\" (a one-time browser sign-in)."
+    }
+  }
+}

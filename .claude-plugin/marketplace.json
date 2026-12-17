@@ -11,6 +11,12 @@
       "description": "Search Gmail and download file attachments (PDFs, spreadsheets, images, docs) to disk so Claude can read them with the pdf/xlsx/docx skills. Auths via its own one-time OAuth setup, an existing token file, or a Hermes installation if you have one.",
       "category": "productivity",
       "source": "./plugins/gmail-attachments"
+    },
+    {
+      "name": "second-opinion",
+      "source": "./plugins/second-opinion",
+      "category": "productivity",
+      "description": "Pass work to ChatGPT's Codex and Google's Gemini and get answers side by side: second opinion, multi-round storming, blind audit, hand-off of coding jobs. Uses your subscriptions, no API keys."
     }
   ]
 }
